@@ -5,7 +5,14 @@ Artifactory password:
 Последняя версия: 1.1.0
 Развёрнута версия: 1.1.0
 
+cd ../pro02-publish
 
+echo "1.1.1" > myapp/VERSION
+echo "print('hello from myapp v1.1.1')" > myapp/main.py
+
+./publish.sh 1.1.1
+Artifactory password:
+Опубликовано: myapp-local/myapp/1.1.1/myapp-1.1.1.tar.gz
 
 cd ../pro03-deploy
 ./deploy.sh
