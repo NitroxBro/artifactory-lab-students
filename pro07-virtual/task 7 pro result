@@ -1,0 +1,5 @@
+cd ~/artifactory-lab-students/pro07-virtual
+
+curl -s -n -o /dev/null -w "%{http_code}\n" \
+  http://localhost:8081/artifactory/myapp-all/junit/junit/4.13.2/junit-4.13.2.jar
+200
