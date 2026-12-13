@@ -1,0 +1,2 @@
+ls -la myapp-1.0.0.tar.gz
+-rw-r--r-- 1 nitrox_bro nitrox_bro 216 Dec 14 00:04 myapp-1.0.0.tar.gz
