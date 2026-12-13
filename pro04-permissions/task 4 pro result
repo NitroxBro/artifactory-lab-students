@@ -1,0 +1,52 @@
+cd ~/artifactory-lab-students/pro04-permissions
+
+echo "test" > test.txt
+
+curl -u developer -T test.txt \
+  -w "\nHTTP-код: %{http_code}\n" \
+  http://localhost:8081/artifactory/myapp-local/developer-test/test.txt
+Enter host password for user 'developer':
+{
+  "repo" : "myapp-local",
+  "path" : "/developer-test/test.txt",
+  "created" : "2026-12-13T21:54:31.712Z",
+  "createdBy" : "developer",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/developer-test/test.txt",
+  "mimeType" : "text/plain",
+  "size" : "5",
+  "checksums" : {
+    "sha1" : "4e1243bd22c66e76c2ba9eddc1f91394e57f9f83",
+    "md5" : "d8e8fca2dc0f896fd7cb4cb0031ba249",
+    "sha256" : "f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2"
+  },
+  "originalChecksums" : {
+    "sha256" : "f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-local/developer-test/test.txt"
+}
+HTTP-код: 201
+
+url -u developer -X DELETE \
+  -w "\nHTTP-код: %{http_code}\n" \
+  http://localhost:8081/artifactory/myapp-local/developer-test/test.txt
+Enter host password for user 'developer':
+{
+  "errors" : [ {
+    "status" : 403,
+    "message" : "Artifact deletion error: Not enough permissions to delete/overwrite all artifacts under 'myapp-local/developer-test/test.txt' (user: 'developer' needs DELETE permission)."
+  } ]
+}
+HTTP-код: 403
+
+
+curl -u admin -X DELETE \
+  -w "\nHTTP-код: %{http_code}\n" \
+  http://localhost:8081/artifactory/myapp-local/developer-test/
+Enter host password for user 'admin':
+
+HTTP-код: 204
+
+///Ответ на вопрос:
+CI-пользователю предоставляют только права, необходимые для выполнения его задач. 
+Ограничение права удаления предотвращает случайную или преднамеренную потерю опубликованных артефактов, в том числе при сливе учётных данных CI. 
+Это соответствует принципу наименьших привилегий.
