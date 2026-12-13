@@ -1,0 +1,15 @@
+cd ~/artifactory-lab-students/pro06-remote
+
+time curl -fsS -n -o /dev/null \
+  http://localhost:8081/artifactory/maven-central/junit/junit/4.13.2/junit-4.13.2.jar
+
+real    0m0.459s
+user    0m0.006s
+sys     0m0.000s
+
+time curl -fsS -n -o /dev/null \
+  http://localhost:8081/artifactory/maven-central/junit/junit/4.13.2/junit-4.13.2.jar
+
+real    0m0.015s
+user    0m0.000s
+sys     0m0.006s
