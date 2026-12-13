@@ -1,0 +1,14 @@
+hmod +x deploy.sh
+bash -n deploy.sh
+./deploy.sh
+Artifactory password:
+Последняя версия: 1.1.0
+Развёрнута версия: 1.1.0
+
+
+
+cd ../pro03-deploy
+./deploy.sh
+Artifactory password:
+Последняя версия: 1.1.1
+Развёрнута версия: 1.1.1
