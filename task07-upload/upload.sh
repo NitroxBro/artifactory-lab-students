@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # upload.sh — публикация готового архива в Artifactory
 # ВПИШИТЕ свой пароль администратора:
-PASSWORD="____"
+read -rsp "Artifactory password: " PASSWORD
+echo
 VERSION="1.0.0"
 
 curl -u admin:$PASSWORD -T myapp-$VERSION.tar.gz \
