@@ -1,0 +1,84 @@
+curl -i http://localhost:8082/router/api/v1/system/health
+HTTP/1.1 200 OK
+Content-Length: 1422
+Content-Type: application/json; charset=utf-8
+Date: Sun, 13 Dec 2026 20:42:52 GMT
+X-Jfrog-Node-Id: 3b7dfffa130e
+X-Jfrog-Service-Id: jfrou@01m9rj6h882a89d1jm95pxxebh
+
+{
+        "router": {
+                "node_id": "3b7dfffa130e",
+                "state": "HEALTHY",
+                "message": "OK",
+                "required_service_types": [
+                        "jfrt",
+                        "jfac",
+                        "jfmd",
+                        "jffe",
+                        "jfob",
+                        "jfcfg",
+                        "jfevt",
+                        "jftpl",
+                        "jfbus"
+                ]
+        },
+        "services": [
+                {
+                        "service_id": "jfac@01m9rj6kgx43h901bmejk61asw",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfbus@01m9rj67q0q8hm01eprjww0ta7",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfcfg@01m9rj6kgx43h901bmejk61asw",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfevt@01m9rj6kgx43h901bmejk61asw",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jffe@01m9rj6kgx43h901bmejk61asw",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfmd@01m9rj6j8e8j35t6aqrkfw4pst",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfob@01m9rj67q0q8hm01eprjww0ta7",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jfrt@01m9rj6s44mmfk10rbs90s17m5",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                },
+                {
+                        "service_id": "jftpl@0000",
+                        "node_id": "3b7dfffa130e",
+                        "state": "HEALTHY",
+                        "message": "OK"
+                }
+        ]
+
+url -o /dev/null -s -w "%{http_code}\n" http://localhost:8082/ui/
+200
