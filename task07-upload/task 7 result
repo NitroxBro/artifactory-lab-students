@@ -1,0 +1,20 @@
+chmod +x upload.shh
+./upload.sh
+Artifactory password:
+{
+  "repo" : "myapp-local",
+  "path" : "/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "created" : "2026-12-13T20:56:24.549Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "216",
+  "checksums" : {
+    "sha1" : "1f92330579434f15c5ae4c9588b58fac285dfd17",
+    "md5" : "ec166ab7623ad951d9983381444d55fa",
+    "sha256" : "b005671b649ae85bf7c7a4639e2b7f00c9ae9df95508e079f11e8bcedf64d0a8"
+  },
+  "originalChecksums" : {
+    "sha256" : "b005671b649ae85bf7c7a4639e2b7f00c9ae9df95508e079f11e8bcedf64d0a8"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz"
