@@ -1,0 +1,6 @@
+cd ~/artifactory-lab-students/task09-download
+
+sha256sum ../task06-build-app/myapp-1.0.0.tar.gz
+sha256sum myapp-1.0.0.tar.gz
+b005671b649ae85bf7c7a4639e2b7f00c9ae9df95508e079f11e8bcedf64d0a8  ../task06-build-app/myapp-1.0.0.tar.gz
+b005671b649ae85bf7c7a4639e2b7f00c9ae9df95508e079f11e8bcedf64d0a8  myapp-1.0.0.tar.gz
