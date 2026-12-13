@@ -1,0 +1,54 @@
+curl -fsS -n -T myapp-1.2.0.tar.gz \
+  http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+{
+  "repo" : "myapp-dev-local",
+  "path" : "/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "created" : "2026-12-13T23:25:11.019Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "227",
+  "checksums" : {
+    "sha1" : "3c94654431a72b3b88181e53b8df2eabe2f8e424",
+    "md5" : "5a1ebbeddcc55b87d5b3f6457c3abb63",
+    "sha256" : "e4deee8da42c3622e71b772d00de67e25cb76b774fcb05b9eee54dd6740a493e"
+  },
+  "originalChecksums" : {
+    "sha256" : "e4deee8da42c3622e71b772d00de67e25cb76b774fcb05b9eee54dd6740a493e"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz"
+}
+
+cd ../pro08-promotion
+
+curl -fsS -n -o promo.tar.gz \
+  http://localhost:8081/artifactory/myapp-dev-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+
+curl -fsS -n -T promo.tar.gz \
+  http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz
+{
+  "repo" : "myapp-prod-local",
+  "path" : "/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "created" : "2026-12-13T23:25:20.275Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "227",
+  "checksums" : {
+    "sha1" : "3c94654431a72b3b88181e53b8df2eabe2f8e424",
+    "md5" : "5a1ebbeddcc55b87d5b3f6457c3abb63",
+    "sha256" : "e4deee8da42c3622e71b772d00de67e25cb76b774fcb05b9eee54dd6740a493e"
+  },
+  "originalChecksums" : {
+    "sha256" : "e4deee8da42c3622e71b772d00de67e25cb76b774fcb05b9eee54dd6740a493e"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-prod-local/myapp/1.2.0/myapp-1.2.0.tar.gz"
+}
+
+sha256sum promo.tar.gz
+e4deee8da42c3622e71b772d00de67e25cb76b774fcb05b9eee54dd6740a493e  promo.tar.gz
+
+///Ответ на впорос:
+Повторная сборка может привести к получению другого артефакта вследствие изменения исходного кода, зависимостей или окружения сборки. 
+В результате в production может попасть артефакт, который не проходил тестирование. 
+Promotion гарантирует перенос именно проверенного файла без изменения его содержимого.
