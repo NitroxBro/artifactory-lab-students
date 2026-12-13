@@ -1,0 +1,18 @@
+curl -n http://localhost:8081/artifactory/api/repositories
+[ {
+  "key" : "example-repo-local",
+  "description" : "Example artifactory repository",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/example-repo-local",
+  "packageType" : "Generic"
+}, {
+  "key" : "myapp-local",
+  "description" : "",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/myapp-local",
+  "packageType" : "Generic"
+} ]
+
+///Ответ на вопрос:
+Для CI-сервера предпочтительно использование переменных окружения, значения которых передаются из защищённого хранилища секретов CI/CD-системы. 
+Это позволяет отделить учётные данные от исходного кода, централизованно управлять ими и менять их без редактирования скриптов.
